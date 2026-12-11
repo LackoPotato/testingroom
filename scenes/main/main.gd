@@ -1,16 +1,12 @@
 extends Node2D
+@export var original_map:TileMapLayer
 @export var player:CharacterBody2D
 @export var player_path_color:Color
 @export var player_overlay:TileMapLayer
 @export var player_map:TileMapLayer
 @export var player_elements:Node2D
-var selected_tile:String
-var tiles:Dictionary[String,Vector2i] = {
-	"tile":Vector2i(1,1),
-	"platform":Vector2i(3,1),
-}
-func selected_is_tile() -> bool:
-	return selected_tile in tiles
+@export var overlay:Color
+@export var deleted_overlay:Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,16 +32,46 @@ func _physics_process(_delta: float) -> void:
 			Global.speed = 0.5
 	if Input.is_action_just_pressed("restart"):
 		reset_player_playback()
+	if Input.is_action_just_pressed("reset"):
+		reset()
+	if Input.is_action_just_pressed("erase"):
+		Global.draw_state = Global.DRAWSTATES.ERASE
+	
 	player_overlay.clear()
-	if selected_tile:
-		if selected_is_tile:
-			var position_to_edit:Vector2 = player_overlay.local_to_map(player_overlay.get_local_mouse_position())
-			player_overlay.set_cell(position_to_edit,2,tiles[selected_tile])
-			if Input.is_action_pressed("place_tile"):
+	if Global.draw_state == Global.DRAWSTATES.ERASE:
+		%mousecheck.global_position = get_global_mouse_position()
+		player_overlay.modulate = deleted_overlay
+		var atlas:Vector2i = Vector2(1,1)
+		var position_to_edit:Vector2i = player_overlay.local_to_map(player_overlay.get_local_mouse_position())
+		player_overlay.set_cell(position_to_edit,2,atlas)
+		if Input.is_action_pressed("place_tile"):
+			for area in %mousecheck.get_overlapping_areas():
+				if area is GameplayObject:
+					area.queue_free()
+			var position_to_place:Vector2 = player_map.local_to_map(player_map.get_local_mouse_position())
+			player_map.erase_cell(position_to_place)
+			reset_player_playback()
+			pause()
+	elif Global.selected_item:
+		player_overlay.modulate = overlay
+		var item:Global.Item = Global.selected_item
+		if item.is_tile:
+			var atlas:Vector2i = item.atlas_id
+			var position_to_edit:Vector2i = player_overlay.local_to_map(player_overlay.get_local_mouse_position())
+			player_overlay.set_cell(position_to_edit,2,atlas)
+			if Input.is_action_pressed("place_tile") and not (position_to_edit in original_map.get_used_cells()):
 				var position_to_place:Vector2 = player_map.local_to_map(player_map.get_local_mouse_position())
-				player_map.set_cell(position_to_place,2,tiles[selected_tile])
+				player_map.set_cell(position_to_place,2,atlas)
 				reset_player_playback()
 				pause()
+
+func get_total_cost() -> float:
+	var total_cost:float = 0
+	for id in Global.item_info:
+		var item:Global.Item = Global.item_info[id]
+		if item.is_tile:
+			total_cost += item.cost*len(player_map.get_used_cells_by_id(2,item.atlas_id))
+	return total_cost
 
 func player_tick(_delta:float) -> void:
 	player_path.append(player.position)
@@ -63,7 +89,3 @@ func reset() -> void:
 	player_map.clear()
 	for item in player_elements.get_children():
 		item.queue_free()
-
-
-func _on_ui_switch_selection(type: String) -> void:
-	selected_tile = type

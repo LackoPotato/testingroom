@@ -13,7 +13,6 @@ func _ready() -> void:
 	Global.speed_changed.connect(speed_changed)
 
 func speed_changed() -> void:
-	print(Global.speed)
 	follow_player = bool(Global.speed)
   
 func player_tick(delta:float) -> void:
