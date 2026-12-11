@@ -1,46 +1,34 @@
 [gd_scene format=3 uid="uid://duiq2ygvomxgj"]
 
 [ext_resource type="Script" uid="uid://dl5drygfw0ygl" path="res://GameplayObjects/spring.gd" id="1_4e1lk"]
-[ext_resource type="Texture2D" uid="uid://bfhrx1fplkhdr" path="res://textures/sprites.png" id="2_qjqgx"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rcpd3"]
-atlas = ExtResource("2_qjqgx")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3n0ma"]
-atlas = ExtResource("2_qjqgx")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_rcpd3"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rcpd3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3n0ma")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3n0ma")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rcpd3")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 10.0
-}]
+[ext_resource type="Script" uid="uid://ldg7mwg68rlq" path="res://GameplayObjects/falling.gd" id="1_j3y2f"]
+[ext_resource type="SpriteFrames" uid="uid://c8kutxk0pf7l0" path="res://textures/objects/spring.tres" id="3_j3y2f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ng01d"]
 size = Vector2(16, 8)
 
-[node name="GameplaySpring" type="Area2D" unique_id=1640083563]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbbxg"]
+size = Vector2(48, 5)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1219057830 node_paths=PackedStringArray("drawer")]
+script = ExtResource("1_j3y2f")
+drawer = NodePath("Node/drawer")
+
+[node name="GameplaySpring" type="Area2D" parent="." unique_id=1640083563]
 texture_filter = 1
 scale = Vector2(4, 4)
 script = ExtResource("1_4e1lk")
-animation = SubResource("SpriteFrames_rcpd3")
+animation = ExtResource("3_j3y2f")
 metadata/_custom_type_script = "uid://dl5drygfw0ygl"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1070970670]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameplaySpring" unique_id=1070970670]
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_ng01d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1242924404]
+position = Vector2(0, 29.5)
+shape = SubResource("RectangleShape2D_fbbxg")
+
+[node name="Node" type="Node" parent="." unique_id=1559687663]
+
+[node name="drawer" type="Node2D" parent="Node" unique_id=201624469]

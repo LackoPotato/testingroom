@@ -1,48 +1,7 @@
 [gd_scene format=3 uid="uid://baaegnpreorcs"]
 
 [ext_resource type="Script" uid="uid://dsjg8plr0jv50" path="res://GameplayObjects/bow.gd" id="1_x6ln2"]
-[ext_resource type="Texture2D" uid="uid://bfhrx1fplkhdr" path="res://textures/sprites.png" id="2_46a1r"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n0so8"]
-atlas = ExtResource("2_46a1r")
-region = Rect2(0, 16, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bf2ru"]
-atlas = ExtResource("2_46a1r")
-region = Rect2(32, 16, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0vht2"]
-atlas = ExtResource("2_46a1r")
-region = Rect2(64, 16, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_46a1r"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n0so8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bf2ru")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bf2ru")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0vht2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0vht2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0vht2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0vht2")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 10.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://dldvf7liuvkoi" path="res://textures/objects/bow.tres" id="2_46a1r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fbbxg"]
 
@@ -50,7 +9,8 @@ animations = [{
 scale = Vector2(4, 4)
 script = ExtResource("1_x6ln2")
 strength = 1500.0
-animation = SubResource("SpriteFrames_46a1r")
+active = null
+animation = ExtResource("2_46a1r")
 metadata/_custom_type_script = "uid://dsjg8plr0jv50"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831209756]
