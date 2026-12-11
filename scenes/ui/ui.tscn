@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://bgoy2ppo7w8so"]
+
+[ext_resource type="Script" uid="uid://cowfubmrsbwuc" path="res://scenes/ui/ui.gd" id="1_27fn8"]
+[ext_resource type="Texture2D" uid="uid://jimtjychjv80" path="res://textures/icons.png" id="1_fyqef"]
+[ext_resource type="Texture2D" uid="uid://kk8bu5wqlq0r" path="res://textures/tiles.png" id="2_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://dmfuo3chwb4lr" path="res://textures/controls/play.tres" id="2_y220t"]
+[ext_resource type="Texture2D" uid="uid://bujb0f6ycl0uy" path="res://textures/controls/playfast.tres" id="3_4kltc"]
+[ext_resource type="PackedScene" uid="uid://qccl64dja27r" path="res://scenes/ui/uiselectionbutton.tscn" id="3_ibotj"]
+[ext_resource type="Texture2D" uid="uid://cesiyf28pc3dj" path="res://textures/controls/playslow.tres" id="4_hl07w"]
+[ext_resource type="Texture2D" uid="uid://bfhrx1fplkhdr" path="res://textures/sprites.png" id="5_n5ude"]
+[ext_resource type="Texture2D" uid="uid://h3kjuxujxe0i" path="res://textures/controls/pause.tres" id="5_swkix"]
+[ext_resource type="Texture2D" uid="uid://cy1k2kpcqw4ai" path="res://textures/controls/rewind.tres" id="6_pfayw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hc5d0"]
+content_margin_bottom = 10.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hujxm"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y220t"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.103743605, 0.103743516, 0.103743516, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kltc"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hl07w"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_swkix"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rq5xq"]
+atlas = ExtResource("1_fyqef")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27fn8"]
+atlas = ExtResource("1_fyqef")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbbxg"]
+bg_color = Color(1, 1, 1, 1)
+expand_margin_top = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibotj"]
+atlas = ExtResource("2_m6e0p")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5ude"]
+atlas = ExtResource("5_n5ude")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4yjw"]
+atlas = ExtResource("5_n5ude")
+region = Rect2(0, 16, 16, 32)
+
+[node name="ui" type="Control" unique_id=1610100339 node_paths=PackedStringArray("buttons")]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_27fn8")
+buttons = [NodePath("TabContainer/MarginContainer/VBoxContainer/HBoxContainer/tile"), NodePath("TabContainer/MarginContainer/VBoxContainer/HBoxContainer/platform"), NodePath("TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/spring"), NodePath("TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/bow")]
+play = ExtResource("2_y220t")
+play_fast = ExtResource("3_4kltc")
+play_slow = ExtResource("4_hl07w")
+pause = ExtResource("5_swkix")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=150491973]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hc5d0")
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_hujxm")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_y220t")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_4kltc")
+theme_override_styles/tab_disabled = SubResource("StyleBoxFlat_hl07w")
+theme_override_styles/tab_focus = SubResource("StyleBoxFlat_swkix")
+deselect_enabled = true
+tab_0/icon = SubResource("AtlasTexture_rq5xq")
+tab_1/icon = SubResource("AtlasTexture_27fn8")
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer" unique_id=273766897]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_tab_index = 0
+metadata/_tab_name = ""
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/MarginContainer" unique_id=243959919]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer" unique_id=848309016]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1390520070]
+layout_mode = 2
+text = "Tiles"
+
+[node name="HSeparator" type="HSeparator" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=265585457]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxFlat_fbbxg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer" unique_id=1081986736]
+layout_mode = 2
+
+[node name="tile" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1207369704 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+
+[node name="platform" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2006652454 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_ibotj")
+
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer" unique_id=175035007]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_tab_index = 1
+metadata/_tab_name = ""
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/MarginContainer2" unique_id=196730010]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/MarginContainer2/VBoxContainer" unique_id=144522112]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=720820737]
+layout_mode = 2
+text = "Tools"
+
+[node name="HSeparator" type="HSeparator" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=174803591]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxFlat_fbbxg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/MarginContainer2/VBoxContainer" unique_id=90927966]
+layout_mode = 2
+
+[node name="spring" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=936338306 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_n5ude")
+
+[node name="bow" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=2133964609 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_y4yjw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2064257260]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="status" type="TextureRect" parent="MarginContainer" unique_id=683347069]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("6_pfayw")

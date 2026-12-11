@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://esld250vat7"]
+
+[ext_resource type="Script" uid="uid://b2sintxyunb5j" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://1q3ga0xa7fdr" path="res://textures/image.png" id="2_gmlin"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fbbxg"]
+radius = 18.0
+height = 46.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=262614120]
+script = ExtResource("1_dovo2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1103598392]
+shape = SubResource("CapsuleShape2D_fbbxg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1792593609]
+position = Vector2(7, -8)
+texture = ExtResource("2_gmlin")
+
+[node name="check" type="Area2D" parent="." unique_id=1665308981]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="check" unique_id=738668225]
+shape = SubResource("CapsuleShape2D_fbbxg")
+
+[node name="run_timer" type="Timer" parent="." unique_id=1545280263]
+unique_name_in_owner = true
+autostart = true

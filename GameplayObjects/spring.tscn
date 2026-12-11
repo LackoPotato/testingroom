@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://duiq2ygvomxgj"]
+
+[ext_resource type="Script" uid="uid://dl5drygfw0ygl" path="res://GameplayObjects/spring.gd" id="1_4e1lk"]
+[ext_resource type="Texture2D" uid="uid://bfhrx1fplkhdr" path="res://textures/sprites.png" id="2_qjqgx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcpd3"]
+atlas = ExtResource("2_qjqgx")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3n0ma"]
+atlas = ExtResource("2_qjqgx")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rcpd3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcpd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n0ma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n0ma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcpd3")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ng01d"]
+size = Vector2(16, 8)
+
+[node name="GameplaySpring" type="Area2D" unique_id=1640083563]
+texture_filter = 1
+scale = Vector2(4, 4)
+script = ExtResource("1_4e1lk")
+animation = SubResource("SpriteFrames_rcpd3")
+metadata/_custom_type_script = "uid://dl5drygfw0ygl"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1070970670]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_ng01d")

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://qccl64dja27r"]
+
+[ext_resource type="Texture2D" uid="uid://kk8bu5wqlq0r" path="res://textures/tiles.png" id="1_phxxt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27fn8"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.22130162, 0.22130162, 0.22130159, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nltto"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0.68907845, 0.6691114, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng01d"]
+atlas = ExtResource("1_phxxt")
+region = Rect2(16, 16, 16, 16)
+
+[node name="tile" type="Button" unique_id=1207369704]
+custom_minimum_size = Vector2(48, 48)
+theme_override_styles/normal = SubResource("StyleBoxFlat_27fn8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nltto")
+toggle_mode = true
+icon = SubResource("AtlasTexture_ng01d")
+icon_alignment = 1
+expand_icon = true

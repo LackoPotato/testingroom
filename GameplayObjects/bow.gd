@@ -1,0 +1,28 @@
+@tool
+extends GameplayObject
+class_name GameplayBow
+@export var strength:float = 2000
+var stopped:bool = false
+var cancel:bool = false
+
+func process_changes(player:CharacterBody2D):
+	if not stopped:
+		cancel = false
+		stopped = true
+		animated.play()
+		Global.rob_player_control.emit()
+		await animated.animation_finished
+		if not cancel:
+			if sign(player.velocity.x) == int(flipped):
+				player.velocity.x += -strength if flipped else strength
+			else:
+				player.velocity.x = -strength if flipped else strength
+			Global.return_player_control.emit()
+		animated.frame = 0
+		cancel = false
+
+func _restart() -> void:
+	cancel = true
+
+func _on_area_exited(_area: Area2D) -> void:
+	stopped = false
