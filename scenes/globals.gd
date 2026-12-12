@@ -12,6 +12,10 @@ signal return_player_control()
 signal player_tick(delta:float)
 @warning_ignore("unused_signal")
 signal restart
+@warning_ignore("unused_signal")
+signal player_dead
+@warning_ignore("unused_signal")
+signal exit_reached
 var fps:int = 60
 var velocity_values:Array[Vector2]
 var values_averaged:int = 5

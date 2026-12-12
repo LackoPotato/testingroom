@@ -26,6 +26,11 @@ window/size/viewport_height=480
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+player=""
+player_char=""
+
 [input]
 
 left={

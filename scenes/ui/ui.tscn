@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://h3kjuxujxe0i" path="res://textures/controls/pause.tres" id="5_swkix"]
 [ext_resource type="Texture2D" uid="uid://dwcmqkp8kaufo" path="res://textures/controls/erasing.tres" id="6_4kltc"]
 [ext_resource type="Texture2D" uid="uid://blf7dk2smvxxf" path="res://textures/controls/drawing.tres" id="6_hl07w"]
-[ext_resource type="Texture2D" uid="uid://cy1k2kpcqw4ai" path="res://textures/controls/rewind.tres" id="6_pfayw"]
+[ext_resource type="Texture2D" uid="uid://cdph0ri0slk4w" path="res://textures/controls/camera_inactive.tres" id="9_swkix"]
+[ext_resource type="Texture2D" uid="uid://bwpw8oxhcmlm0" path="res://textures/controls/camera_active.tres" id="12_hl07w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hc5d0"]
 content_margin_bottom = 10.0
@@ -93,6 +94,8 @@ play_slow = ExtResource("4_hl07w")
 pause = ExtResource("5_swkix")
 drawing = ExtResource("6_hl07w")
 erasing = ExtResource("6_4kltc")
+cam_active = ExtResource("12_hl07w")
+cam_inactive = ExtResource("9_swkix")
 
 [node name="TabContainer" type="TabContainer" parent="." unique_id=150491973]
 layout_mode = 1
@@ -203,7 +206,12 @@ unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("6_hl07w")
 
+[node name="camera" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=2008559028]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("12_hl07w")
+
 [node name="status" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=683347069]
 unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("6_pfayw")
+texture = ExtResource("2_y220t")

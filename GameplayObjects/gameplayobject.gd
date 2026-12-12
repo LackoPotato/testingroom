@@ -16,6 +16,7 @@ var animated:AnimatedSprite2D
 	set(_a):
 		if animated:
 			animated.play()
+@export var root:Node = self
 
 
 @abstract func process_changes(player:CharacterBody2D) -> void

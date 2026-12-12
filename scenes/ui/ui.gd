@@ -6,6 +6,8 @@ extends Control
 @export var pause:Texture
 @export var drawing:Texture
 @export var erasing:Texture
+@export var cam_active:Texture
+@export var cam_inactive:Texture
 
 func _ready() -> void:
 	change_draw_state()
@@ -36,8 +38,10 @@ func change_speed() -> void:
 			%status.texture = play_slow
 		else:
 			%status.texture = play
+		%camera.texture =cam_inactive
 	else:
 		%status.texture = pause
+		%camera.texture =cam_active
 
 func change_draw_state() -> void:
 	match Global.draw_state:

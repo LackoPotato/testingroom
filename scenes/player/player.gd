@@ -28,6 +28,8 @@ func restart() -> void:
 	global_position = initial_position
 	velocity = Vector2.ZERO
 	pause_movement = false
+	show()
+	dead = false
 	if not Global.reading_from_track:
 		track.clear()
 
@@ -45,66 +47,73 @@ func _ready() -> void:
 func change_speed() -> void:
 	%run_timer.stop()
 	%run_timer.wait_time = Global.get_delay()
-	if Global.speed and not pause_movement:
+	if Global.speed:
 		%run_timer.start()
 
+var dead:bool = false
 func _tick() -> void:
 	if Input.is_action_just_pressed("end_track_recording"):
 		print(track)
-	var left:bool
-	var right:bool
-	var jump:bool 
-	if Global.reading_from_track:
-		if tick < len(track):
-			var inputs:int = track[tick]
-			left = bool(inputs & LEFTKEY)
-			right = bool(inputs & RIGHTKEY)
-			jump = bool(inputs & JUMPKEY)
-			tick += 1
+	if %death_check.has_overlapping_bodies():
+		hide()
+		dead = true
+		Global.player_dead.emit()
 	else:
-		left = Input.is_action_pressed("left")
-		right = Input.is_action_pressed("right")
-		jump = Input.is_action_just_pressed("jump")
-		var input_int:int = int(left)*LEFTKEY | int(right)*RIGHTKEY | int(jump)*JUMPKEY
-		track.append(input_int)
-	var delta:float = Global.get_delta()
-	Global.velocity_values.append(velocity)
-	if len(Global.velocity_values) > Global.values_averaged:
-		Global.velocity_values.pop_front()
-	run_tick(delta,left,right,jump)
-	Global.player_tick.emit(delta)
+		var left:bool
+		var right:bool
+		var jump:bool 
+		if Global.reading_from_track:
+			if tick < len(track):
+				var inputs:int = track[tick]
+				left = bool(inputs & LEFTKEY)
+				right = bool(inputs & RIGHTKEY)
+				jump = bool(inputs & JUMPKEY)
+				tick += 1
+		else:
+			left = Input.is_action_pressed("left")
+			right = Input.is_action_pressed("right")
+			jump = Input.is_action_just_pressed("jump")
+			var input_int:int = int(left)*LEFTKEY | int(right)*RIGHTKEY | int(jump)*JUMPKEY
+			track.append(input_int)
+		var delta:float = Global.get_delta()
+		Global.velocity_values.append(velocity)
+		if len(Global.velocity_values) > Global.values_averaged:
+			Global.velocity_values.pop_front()
+		run_tick(delta,left,right,jump)
+		Global.player_tick.emit(delta)
 
 func run_tick(delta:float,left:bool,right:bool,jump:bool) -> void:
-	var overspeed:bool = abs(velocity.x) > max_speed
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	jump_buffer += delta
-	cayote_time += delta
-	if jump:
-		jump_buffer = 0
-	if is_on_floor():
-		cayote_time = 0 
-	
-	
-	# Handle jump.
-	if jump_buffer < jump_buffer_time and cayote_time < cayote_buffer_time:
-		cayote_time = cayote_buffer_time
-		jump_buffer = jump_buffer_time
-		velocity.x += jump_velocity.x * sign(velocity.x)
-		velocity.y = -jump_velocity.y
-	
-	for check in %check.get_overlapping_areas():
-		if check is GameplayObject:
-			check.process_changes(self)
+	if not pause_movement and not dead:
+		var overspeed:bool = abs(velocity.x) > max_speed
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		jump_buffer += delta
+		cayote_time += delta
+		if jump:
+			jump_buffer = 0
+		if is_on_floor():
+			cayote_time = 0 
+		
+		
+		# Handle jump.
+		if jump_buffer < jump_buffer_time and cayote_time < cayote_buffer_time:
+			cayote_time = cayote_buffer_time
+			jump_buffer = jump_buffer_time
+			velocity.x += jump_velocity.x * sign(velocity.x)
+			velocity.y = -jump_velocity.y
+		
+		for check in %check.get_overlapping_areas():
+			if check is GameplayObject:
+				check.process_changes(self)
 
-	var direction := int(right) - int(left)
-	if direction:
-		if not overspeed or sign(velocity.x) != direction:
-			velocity.x += direction * acceleration * delta
-		elif not is_on_floor():
-			velocity.x += direction * air_overspeed_acceleration * delta
-	else:
-		velocity.x = move_toward(velocity.x, 0, acceleration*delta)
-	if overspeed and is_on_floor():
-		velocity.x = move_toward(velocity.x, max_speed * sign(velocity.x), max_speed_decay*delta)
-	move_and_slide()
+		var direction := int(right) - int(left)
+		if direction:
+			if not overspeed or sign(velocity.x) != direction:
+				velocity.x += direction * acceleration * delta
+			elif not is_on_floor():
+				velocity.x += direction * air_overspeed_acceleration * delta
+		else:
+			velocity.x = move_toward(velocity.x, 0, acceleration*delta)
+		if overspeed and is_on_floor():
+			velocity.x = move_toward(velocity.x, max_speed * sign(velocity.x), max_speed_decay*delta)
+		move_and_slide()

@@ -11,17 +11,20 @@ size = Vector2(16, 8)
 size = Vector2(48, 5)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1219057830 node_paths=PackedStringArray("drawer")]
+collision_layer = 0
 script = ExtResource("1_j3y2f")
 drawer = NodePath("Node/drawer")
 
-[node name="GameplaySpring" type="Area2D" parent="." unique_id=1640083563]
+[node name="item" type="Area2D" parent="." unique_id=1640083563 node_paths=PackedStringArray("root")]
+unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(4, 4)
 script = ExtResource("1_4e1lk")
 animation = ExtResource("3_j3y2f")
+root = NodePath("..")
 metadata/_custom_type_script = "uid://dl5drygfw0ygl"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GameplaySpring" unique_id=1070970670]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="item" unique_id=1070970670]
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_ng01d")
 

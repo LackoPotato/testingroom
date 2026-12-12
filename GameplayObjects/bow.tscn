@@ -9,7 +9,6 @@
 scale = Vector2(4, 4)
 script = ExtResource("1_x6ln2")
 strength = 1500.0
-active = null
 animation = ExtResource("2_46a1r")
 metadata/_custom_type_script = "uid://dsjg8plr0jv50"
 

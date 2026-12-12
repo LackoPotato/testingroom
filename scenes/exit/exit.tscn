@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bkmg51w0as45e"]
+
+[ext_resource type="Script" uid="uid://yll6b41wtk6s" path="res://scenes/exit/exit.gd" id="1_ymjir"]
+
+[node name="exit" type="Area2D" unique_id=1397267170]
+script = ExtResource("1_ymjir")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
