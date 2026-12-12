@@ -22,7 +22,23 @@ var values_averaged:int = 5
 var reading_from_track:bool = true
 var object_path_color:Color = Color("ffff00")
 var player_path_color:Color = Color.WHITE
+signal update_cost(cost:float)
 enum DRAWSTATES{NONE,DRAW,ERASE}
+
+var current_track:Array[int]:
+	set(c):
+		current_track = c
+		track_changed.emit()
+signal track_changed
+const LEFTKEY:int = 0b100
+const RIGHTKEY:int = 0b010
+const JUMPKEY:int = 0b001
+var current_track_index:int:
+	set(i):
+		current_track_index = i 
+		track_index_changed.emit()
+signal track_index_changed
+
 var draw_state:DRAWSTATES:
 	set(d):
 		draw_state = d

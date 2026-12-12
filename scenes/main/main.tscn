@@ -32,16 +32,13 @@ sources/2 = SubResource("TileSetAtlasSource_6q06x")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
 texture = ExtResource("2_l3cfh")
 0:0/0 = 0
-0:0/0/terrain = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/terrain = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:0/0 = 0
 2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0
 1:1/0 = 0
-1:1/0/terrain = 0
 1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:1/0 = 0
 0:2/0 = 0
@@ -75,6 +72,7 @@ scale = Vector2(1.5, 1.5)
 tile_set = SubResource("TileSet_ow5a4")
 
 [node name="player_elements" type="Node2D" parent="." unique_id=706332219]
+z_index = 1
 
 [node name="camera" type="Camera2D" parent="." unique_id=1133125527]
 unique_name_in_owner = true
@@ -87,7 +85,7 @@ follow_player = true
 
 [node name="playeroverlay" type="TileMapLayer" parent="." unique_id=1755985142]
 modulate = Color(1, 1, 1, 0.62352943)
-z_index = 1
+z_index = 2
 scale = Vector2(1.5, 1.5)
 tile_set = SubResource("TileSet_fbbxg")
 collision_enabled = false
@@ -104,3 +102,4 @@ shape = SubResource("CircleShape2D_fbbxg")
 
 [node name="item" type="AnimatedSprite2D" parent="mousecheck" unique_id=1426386933]
 unique_name_in_owner = true
+z_index = 2

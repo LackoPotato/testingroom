@@ -17,7 +17,7 @@ var animated:AnimatedSprite2D
 		if animated:
 			animated.play()
 @export var root:Node = self
-
+var cost:float
 
 @abstract func process_changes(player:CharacterBody2D) -> void
 @abstract func _restart() -> void

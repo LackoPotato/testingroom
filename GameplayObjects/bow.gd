@@ -24,5 +24,7 @@ func process_changes(player:CharacterBody2D):
 func _restart() -> void:
 	cancel = true
 
-func _on_area_exited(_area: Area2D) -> void:
-	stopped = false
+
+func _on_body_exited(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		stopped = false

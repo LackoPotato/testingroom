@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bbm3vb78chwaw"]
+
+[ext_resource type="Texture2D" uid="uid://c57u0j4c03iil" path="res://textures/controls/left.tres" id="1_e4uuf"]
+[ext_resource type="Texture2D" uid="uid://sesh3r1w8n7s" path="res://textures/controls/up.tres" id="3_p4ped"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbbxg"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="PanelContainer" type="PanelContainer" unique_id=762712436]
+offset_left = 12.0
+offset_right = 12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fbbxg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1047896271]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="left" type="TextureRect" parent="HBoxContainer" unique_id=87347764]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_e4uuf")
+expand_mode = 4
+
+[node name="right" type="TextureRect" parent="HBoxContainer" unique_id=813708021]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_e4uuf")
+expand_mode = 4
+
+[node name="jump" type="TextureRect" parent="HBoxContainer" unique_id=374326479]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_p4ped")
+expand_mode = 4

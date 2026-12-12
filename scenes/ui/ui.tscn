@@ -12,10 +12,17 @@
 [ext_resource type="Texture2D" uid="uid://dwcmqkp8kaufo" path="res://textures/controls/erasing.tres" id="6_4kltc"]
 [ext_resource type="Texture2D" uid="uid://blf7dk2smvxxf" path="res://textures/controls/drawing.tres" id="6_hl07w"]
 [ext_resource type="Texture2D" uid="uid://cdph0ri0slk4w" path="res://textures/controls/camera_inactive.tres" id="9_swkix"]
+[ext_resource type="Texture2D" uid="uid://dcdqife0cuyv2" path="res://textures/controls/player.tres" id="11_n3vwu"]
 [ext_resource type="Texture2D" uid="uid://bwpw8oxhcmlm0" path="res://textures/controls/camera_active.tres" id="12_hl07w"]
+[ext_resource type="Texture2D" uid="uid://ct52okjrlyh3a" path="res://textures/controls/money.tres" id="12_mgwkc"]
+[ext_resource type="FontFile" uid="uid://bo1ubpaqjunmx" path="res://JetBrains/JetBrainsMono-Regular.ttf" id="13_4w2x3"]
+[ext_resource type="Texture2D" uid="uid://p6x8lh2d46qe" path="res://textures/controls/time.tres" id="14_4w2x3"]
+[ext_resource type="PackedScene" uid="uid://bbm3vb78chwaw" path="res://scenes/ui/track.tscn" id="15_n3vwu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n3vwu"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hc5d0"]
-content_margin_bottom = 10.0
 bg_color = Color(0.2, 0.2, 0.2, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hujxm"]
@@ -86,9 +93,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_27fn8")
-buttons = [NodePath("TabContainer/MarginContainer/VBoxContainer/HBoxContainer/tile"), NodePath("TabContainer/MarginContainer/VBoxContainer/HBoxContainer/platform"), NodePath("TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/spring"), NodePath("TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/bow")]
-play = ExtResource("2_y220t")
+buttons = [NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer/tile"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer/platform"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/spring"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/bow")]
+playing = ExtResource("2_y220t")
 play_fast = ExtResource("3_4kltc")
 play_slow = ExtResource("4_hl07w")
 pause = ExtResource("5_swkix")
@@ -96,96 +104,10 @@ drawing = ExtResource("6_hl07w")
 erasing = ExtResource("6_4kltc")
 cam_active = ExtResource("12_hl07w")
 cam_inactive = ExtResource("9_swkix")
-
-[node name="TabContainer" type="TabContainer" parent="." unique_id=150491973]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -40.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_hc5d0")
-theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_hujxm")
-theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_y220t")
-theme_override_styles/tab_selected = SubResource("StyleBoxFlat_4kltc")
-theme_override_styles/tab_disabled = SubResource("StyleBoxFlat_hl07w")
-theme_override_styles/tab_focus = SubResource("StyleBoxFlat_swkix")
-deselect_enabled = true
-tab_0/icon = SubResource("AtlasTexture_rq5xq")
-tab_1/icon = SubResource("AtlasTexture_27fn8")
-
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer" unique_id=273766897]
-visible = false
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-metadata/_tab_index = 0
-metadata/_tab_name = ""
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/MarginContainer" unique_id=243959919]
-layout_mode = 2
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer" unique_id=848309016]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1390520070]
-layout_mode = 2
-text = "Tiles"
-
-[node name="HSeparator" type="HSeparator" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=265585457]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/separator = SubResource("StyleBoxFlat_fbbxg")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer" unique_id=1081986736]
-layout_mode = 2
-
-[node name="tile" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1207369704 instance=ExtResource("3_ibotj")]
-layout_mode = 2
-
-[node name="platform" parent="TabContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2006652454 instance=ExtResource("3_ibotj")]
-layout_mode = 2
-icon = SubResource("AtlasTexture_ibotj")
-
-[node name="MarginContainer2" type="MarginContainer" parent="TabContainer" unique_id=175035007]
-visible = false
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-metadata/_tab_index = 1
-metadata/_tab_name = ""
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/MarginContainer2" unique_id=196730010]
-layout_mode = 2
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/MarginContainer2/VBoxContainer" unique_id=144522112]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=720820737]
-layout_mode = 2
-text = "Tools"
-
-[node name="HSeparator" type="HSeparator" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=174803591]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/separator = SubResource("StyleBoxFlat_fbbxg")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/MarginContainer2/VBoxContainer" unique_id=90927966]
-layout_mode = 2
-
-[node name="spring" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=936338306 instance=ExtResource("3_ibotj")]
-layout_mode = 2
-icon = SubResource("AtlasTexture_n5ude")
-
-[node name="bow" parent="TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=2133964609 instance=ExtResource("3_ibotj")]
-layout_mode = 2
-icon = SubResource("AtlasTexture_y4yjw")
+track_scene = ExtResource("15_n3vwu")
+odd_color = Color(0.69687116, 0.7978064, 1, 1)
+even_color = Color(0.615633, 0.6982896, 0.934923, 1)
+current_color = Color(0.98039216, 0.34509805, 0, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2064257260]
 layout_mode = 1
@@ -215,3 +137,202 @@ texture = ExtResource("12_hl07w")
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("2_y220t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=54606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2006069818]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer" unique_id=1512671939]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_n3vwu")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/PanelContainer" unique_id=913775037]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1676055821]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=674508561]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=87891116]
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("11_n3vwu")
+
+[node name="scroll" type="ScrollContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1697896717]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+layout_direction = 3
+follow_focus = true
+
+[node name="trackbox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/scroll" unique_id=232312826]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+layout_direction = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="track" parent="VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/scroll/trackbox" unique_id=1047896271 instance=ExtResource("15_n3vwu")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=213894281]
+custom_minimum_size = Vector2(550, 0)
+layout_mode = 2
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2111715829]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=938542666]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=396941924]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=2055119991]
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("12_mgwkc")
+expand_mode = 4
+
+[node name="cost" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=344474729]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_4w2x3")
+text = "0"
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=799620160]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=797176655]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1386366277]
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("14_4w2x3")
+expand_mode = 4
+
+[node name="time" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer2/HBoxContainer" unique_id=1123764048]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_4w2x3")
+text = "0"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1809487133]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n3vwu")
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/PanelContainer" unique_id=150491973]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hc5d0")
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_hujxm")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_y220t")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_4kltc")
+theme_override_styles/tab_disabled = SubResource("StyleBoxFlat_hl07w")
+theme_override_styles/tab_focus = SubResource("StyleBoxFlat_swkix")
+deselect_enabled = true
+tab_0/icon = SubResource("AtlasTexture_rq5xq")
+tab_1/icon = SubResource("AtlasTexture_27fn8")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer/TabContainer" unique_id=273766897]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_tab_index = 0
+metadata/_tab_name = ""
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer" unique_id=243959919]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer" unique_id=848309016]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1390520070]
+layout_mode = 2
+text = "Tiles"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=265585457]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxFlat_fbbxg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer" unique_id=1081986736]
+layout_mode = 2
+
+[node name="tile" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1207369704 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+
+[node name="platform" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2006652454 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_ibotj")
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/PanelContainer/TabContainer" unique_id=175035007]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_tab_index = 1
+metadata/_tab_name = ""
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2" unique_id=196730010]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer" unique_id=144522112]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=720820737]
+layout_mode = 2
+text = "Tools"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=174803591]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxFlat_fbbxg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer" unique_id=90927966]
+layout_mode = 2
+
+[node name="spring" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=936338306 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_n5ude")
+
+[node name="bow" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=2133964609 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_y4yjw")
