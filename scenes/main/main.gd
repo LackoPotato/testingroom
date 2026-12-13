@@ -22,7 +22,8 @@ func _ready() -> void:
 
 func menu() -> void:
 	%mm.show()
-	level.queue_free()
+	if level:
+		level.queue_free()
 var has_exited:bool = false
 func exit_reached() -> void:
 	has_exited = true

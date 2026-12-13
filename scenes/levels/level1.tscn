@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://con0yscmpde1m" path="res://tileset.tres" id="2_bfxgj"]
 [ext_resource type="PackedScene" uid="uid://bkmg51w0as45e" path="res://scenes/exit/exit.tscn" id="3_dywbp"]
 [ext_resource type="Texture2D" uid="uid://coxcrr3fkop1d" path="res://textures/watchers/watcher1.png" id="4_bfxgj"]
+[ext_resource type="Texture2D" uid="uid://df763n86dvuu3" path="res://textures/watchers/posterwarning.png" id="5_dywbp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbbxg"]
 size = Vector2(26, 119)
@@ -40,3 +41,9 @@ shape = SubResource("RectangleShape2D_fbbxg")
 z_index = -1
 position = Vector2(930, 339)
 texture = ExtResource("4_bfxgj")
+
+[node name="Posterwarning" type="Sprite2D" parent="." unique_id=48070634]
+z_index = -1
+position = Vector2(208, 390)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_dywbp")

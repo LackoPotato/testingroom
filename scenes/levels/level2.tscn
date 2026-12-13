@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://duiq2ygvomxgj" path="res://GameplayObjects/spring.tscn" id="4_b0vvs"]
 [ext_resource type="PackedScene" uid="uid://36sywtdc5xx7" path="res://GameplayObjects/saw.tscn" id="5_oyk6k"]
 [ext_resource type="Texture2D" uid="uid://bpcqa2kmxwjr8" path="res://textures/watchers/watcher2.png" id="6_gycjm"]
+[ext_resource type="Texture2D" uid="uid://cyxh6c05t3kpu" path="res://textures/watchers/windowgrass.png" id="7_dj4wq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbbxg"]
 size = Vector2(20, 115)
@@ -51,3 +52,8 @@ position = Vector2(220, 430)
 z_index = -1
 position = Vector2(424, 234)
 texture = ExtResource("6_gycjm")
+
+[node name="Windowgrass" type="Sprite2D" parent="." unique_id=1563158963]
+z_index = -1
+position = Vector2(79, 272)
+texture = ExtResource("7_dj4wq")

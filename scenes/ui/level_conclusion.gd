@@ -28,14 +28,9 @@ func do_hide() -> void:
 
 var has_exited_before:bool = false
 func _on_exit() -> void:
-	if Global.current_level.best_cost > Global.cost:
-		Global.current_level.best_cost = Global.cost
-	if Global.current_level.best_time > Global.current_track_index/float(Global.fps):
-		Global.current_level.best_time = Global.current_track_index/float(Global.fps)
 	do_hide()
 	if not has_exited_before:
 		%buttons.hide()
-		%next.hide()
 		var tween:Tween = get_tree().create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_IN_OUT)
 		show()
 		Global.showing_results = true
@@ -59,11 +54,13 @@ func _on_exit() -> void:
 		tween.finished.connect(skip_finish.emit)
 		await (skip_finish)
 		%buttons.show()
-		if Global.current_level_index+1 < len(Global.level_info):
-			%next.show()
 		tween.custom_step(99)
 		%play.stop()
 		play_yay()
+	if Global.current_level.best_cost > Global.cost:
+		Global.current_level.best_cost = Global.cost
+	if Global.current_level.best_time > Global.current_track_index/float(Global.fps):
+		Global.current_level.best_time = Global.current_track_index/float(Global.fps)
 
 func play_drumroll() -> void:
 	%play.stream = drumroll

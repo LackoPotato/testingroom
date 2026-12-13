@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://con0yscmpde1m" path="res://tileset.tres" id="2_f7rt6"]
 [ext_resource type="PackedScene" uid="uid://bkmg51w0as45e" path="res://scenes/exit/exit.tscn" id="3_8w0pe"]
 [ext_resource type="PackedScene" uid="uid://36sywtdc5xx7" path="res://GameplayObjects/saw.tscn" id="5_hadiw"]
+[ext_resource type="Texture2D" uid="uid://bys0rg88o85v3" path="res://textures/watchers/posteralert.png" id="6_f7rt6"]
 [ext_resource type="Texture2D" uid="uid://ljpyje3eoss3" path="res://textures/watchers/postermotivational.png" id="6_frjko"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbbxg"]
@@ -80,3 +81,8 @@ position = Vector2(-231, -637)
 z_index = -1
 position = Vector2(-61, -268)
 texture = ExtResource("6_frjko")
+
+[node name="Posteralert" type="Sprite2D" parent="." unique_id=130952876]
+z_index = -1
+position = Vector2(-172, 344)
+texture = ExtResource("6_f7rt6")

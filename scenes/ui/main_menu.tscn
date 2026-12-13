@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bo1ubpaqjunmx" path="res://JetBrains/JetBrainsMono-Regular.ttf" id="1_sl1te"]
 [ext_resource type="TileSet" uid="uid://con0yscmpde1m" path="res://tileset.tres" id="2_fe2o3"]
 [ext_resource type="Texture2D" uid="uid://kk8bu5wqlq0r" path="res://textures/tiles.png" id="4_7suek"]
+[ext_resource type="Texture2D" uid="uid://iq8ye0hm745" path="res://textures/watchers/watcher4.png" id="8_8g5eo"]
 [ext_resource type="PackedScene" uid="uid://bwxp3xmkd3lby" path="res://scenes/ui/levelselect.tscn" id="8_q85j6"]
 [ext_resource type="AudioStream" uid="uid://b1jb0mjjsh3jn" path="res://sounds/arrow.mp3" id="8_wb0q5"]
 [ext_resource type="AudioStream" uid="uid://cilay0g6xbcen" path="res://sounds/bgmmusic.mp3" id="10_8g5eo"]
@@ -364,6 +365,19 @@ bus = &"Music"
 stream = ExtResource("10_8g5eo")
 autoplay = true
 bus = &"Music"
+
+[node name="Watcher4" type="Sprite2D" parent="." unique_id=819792413]
+z_index = -1
+position = Vector2(460, 372)
+texture = ExtResource("8_8g5eo")
+
+[node name="Label" type="Label" parent="." unique_id=1936377531]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 429.0
+offset_right = 366.0
+offset_bottom = 451.0
+text = "a game made for the mfg gamblers jam"
 
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]

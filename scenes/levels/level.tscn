@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bkmg51w0as45e" path="res://scenes/exit/exit.tscn" id="3_b2cq8"]
 [ext_resource type="FontFile" uid="uid://bo1ubpaqjunmx" path="res://JetBrains/JetBrainsMono-Regular.ttf" id="3_xb4v1"]
 [ext_resource type="Texture2D" uid="uid://5ugrrqftnl8f" path="res://textures/watchers/watcher0.png" id="5_urvlt"]
+[ext_resource type="Texture2D" uid="uid://ceq55xy51m0ve" path="res://textures/watchers/postereye.png" id="6_d4w6o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ng01d"]
 size = Vector2(55, 163)
@@ -111,5 +112,10 @@ shape = SubResource("RectangleShape2D_ng01d")
 
 [node name="Watcher0" type="Sprite2D" parent="." unique_id=309566331]
 z_index = -1
-position = Vector2(258, 279)
+position = Vector2(440, 365)
 texture = ExtResource("5_urvlt")
+
+[node name="Postereye" type="Sprite2D" parent="." unique_id=346412719]
+z_index = -1
+position = Vector2(755, 278)
+texture = ExtResource("6_d4w6o")
