@@ -2,18 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dsjg8plr0jv50" path="res://GameplayObjects/bow.gd" id="1_x6ln2"]
 [ext_resource type="SpriteFrames" uid="uid://dldvf7liuvkoi" path="res://textures/objects/bow.tres" id="2_46a1r"]
+[ext_resource type="AudioStream" uid="uid://b1jb0mjjsh3jn" path="res://sounds/arrow.mp3" id="3_n0so8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fbbxg"]
 
-[node name="GameplayBow" type="Area2D" unique_id=44155410]
+[node name="GameplayBow" type="Area2D" unique_id=44155410 node_paths=PackedStringArray("root")]
 scale = Vector2(4, 4)
 script = ExtResource("1_x6ln2")
 strength = 1500.0
 animation = ExtResource("2_46a1r")
+root = NodePath(".")
 metadata/_custom_type_script = "uid://dsjg8plr0jv50"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831209756]
 position = Vector2(-8, 0)
 shape = SubResource("CapsuleShape2D_fbbxg")
+
+[node name="play" type="AudioStreamPlayer2D" parent="." unique_id=591076863]
+unique_name_in_owner = true
+stream = ExtResource("3_n0so8")
 
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

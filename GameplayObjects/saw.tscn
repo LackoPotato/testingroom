@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://36sywtdc5xx7"]
+
+[ext_resource type="Script" uid="uid://bw88tbp8dpalf" path="res://GameplayObjects/saw.gd" id="1_1gpax"]
+[ext_resource type="SpriteFrames" uid="uid://wvb5to1mv2qp" path="res://textures/objects/saw.tres" id="2_venk8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_isqxb"]
+radius = 7.81425
+
+[node name="Saw" type="Area2D" unique_id=80641663 node_paths=PackedStringArray("root")]
+scale = Vector2(4, 4)
+script = ExtResource("1_1gpax")
+run_animation_on_ready = true
+animation = ExtResource("2_venk8")
+root = NodePath(".")
+metadata/_custom_type_script = "uid://bw88tbp8dpalf"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1925048661]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=343337593]
+position = Vector2(1.5, 1)
+shape = SubResource("CircleShape2D_isqxb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1869817269]
+position = Vector2(1.5, 1)
+shape = SubResource("CircleShape2D_isqxb")

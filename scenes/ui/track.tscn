@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bbm3vb78chwaw"]
 
 [ext_resource type="Texture2D" uid="uid://c57u0j4c03iil" path="res://textures/controls/left.tres" id="1_e4uuf"]
+[ext_resource type="Texture2D" uid="uid://ds0sveqq2dl3i" path="res://textures/controls/right.tres" id="2_e4uuf"]
 [ext_resource type="Texture2D" uid="uid://sesh3r1w8n7s" path="res://textures/controls/up.tres" id="3_p4ped"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbbxg"]
@@ -26,7 +27,7 @@ expand_mode = 4
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-texture = ExtResource("1_e4uuf")
+texture = ExtResource("2_e4uuf")
 expand_mode = 4
 
 [node name="jump" type="TextureRect" parent="HBoxContainer" unique_id=374326479]

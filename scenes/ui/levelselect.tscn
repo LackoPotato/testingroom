@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bwxp3xmkd3lby"]
+
+[ext_resource type="Texture2D" uid="uid://dmfuo3chwb4lr" path="res://textures/controls/play.tres" id="1_juqxv"]
+[ext_resource type="Texture2D" uid="uid://ct52okjrlyh3a" path="res://textures/controls/money.tres" id="2_cxmnk"]
+[ext_resource type="Texture2D" uid="uid://p6x8lh2d46qe" path="res://textures/controls/time.tres" id="3_bcds8"]
+
+[node name="level" type="HBoxContainer" unique_id=703092784]
+
+[node name="play" type="Button" parent="." unique_id=1141347468]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("1_juqxv")
+flat = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1487629177]
+layout_mode = 2
+
+[node name="title" type="Label" parent="VBoxContainer" unique_id=1169941595]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Level 0 - Tutorial"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1850810484]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="cost" type="TextureRect" parent="VBoxContainer/HBoxContainer" unique_id=167740822]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_cxmnk")
+expand_mode = 2
+
+[node name="time" type="TextureRect" parent="VBoxContainer/HBoxContainer" unique_id=638760423]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("3_bcds8")
+expand_mode = 2

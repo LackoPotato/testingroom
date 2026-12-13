@@ -1,57 +1,11 @@
 [gd_scene format=3 uid="uid://c80nrha7fupas"]
 
 [ext_resource type="Script" uid="uid://6opdki46nkuw" path="res://scenes/main/main.gd" id="1_l3cfh"]
-[ext_resource type="Texture2D" uid="uid://kk8bu5wqlq0r" path="res://textures/tiles.png" id="2_l3cfh"]
+[ext_resource type="TileSet" uid="uid://con0yscmpde1m" path="res://tileset.tres" id="2_6q06x"]
 [ext_resource type="Script" uid="uid://bputxy8q3l838" path="res://scenes/main/camera.gd" id="2_ow5a4"]
 [ext_resource type="PackedScene" uid="uid://bgoy2ppo7w8so" path="res://scenes/ui/ui.tscn" id="4_yyfjg"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6q06x"]
-texture = ExtResource("2_l3cfh")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:1/0 = 0
-1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:0/0 = 0
-3:1/0 = 0
-3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -4, -8, -4, -8, -8)
-3:1/0/physics_layer_0/polygon_0/one_way = true
-
-[sub_resource type="TileSet" id="TileSet_ow5a4"]
-physics_layer_0/collision_layer = 1
-sources/2 = SubResource("TileSetAtlasSource_6q06x")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
-texture = ExtResource("2_l3cfh")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:1/0 = 0
-1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-2:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:0/0 = 0
-3:1/0 = 0
-3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -4, -8, -4, -8, -8)
-3:1/0/physics_layer_0/polygon_0/one_way = true
-
-[sub_resource type="TileSet" id="TileSet_fbbxg"]
-physics_layer_0/collision_layer = 1
-sources/2 = SubResource("TileSetAtlasSource_0xm2m")
+[ext_resource type="PackedScene" uid="uid://dvni3d0hjeedp" path="res://scenes/ui/level_conclusion.tscn" id="5_6q06x"]
+[ext_resource type="PackedScene" uid="uid://pfvt0ua5vmp6" path="res://scenes/ui/main_menu.tscn" id="6_ow5a4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fbbxg"]
 
@@ -69,7 +23,7 @@ deleted_overlay = Color(1, 0, 0, 0.54901963)
 modulate = Color(0, 1, 1, 1)
 z_index = 1
 scale = Vector2(1.5, 1.5)
-tile_set = SubResource("TileSet_ow5a4")
+tile_set = ExtResource("2_6q06x")
 
 [node name="player_elements" type="Node2D" parent="." unique_id=706332219]
 z_index = 1
@@ -87,12 +41,19 @@ follow_player = true
 modulate = Color(1, 1, 1, 0.62352943)
 z_index = 2
 scale = Vector2(1.5, 1.5)
-tile_set = SubResource("TileSet_fbbxg")
+tile_set = ExtResource("2_6q06x")
 collision_enabled = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=858366000]
 
 [node name="ui" parent="CanvasLayer" unique_id=1610100339 instance=ExtResource("4_yyfjg")]
+
+[node name="levelend" parent="CanvasLayer" unique_id=474160766 instance=ExtResource("5_6q06x")]
+visible = false
+
+[node name="mm" parent="CanvasLayer" unique_id=688583056 instance=ExtResource("6_ow5a4")]
+unique_name_in_owner = true
+z_index = 1
 
 [node name="mousecheck" type="Area2D" parent="." unique_id=839768814]
 unique_name_in_owner = true

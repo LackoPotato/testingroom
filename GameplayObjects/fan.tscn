@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dxxqjbyuu8r8i"]
+
+[ext_resource type="Script" uid="uid://ldg7mwg68rlq" path="res://GameplayObjects/falling.gd" id="1_b4bmt"]
+[ext_resource type="Script" uid="uid://bscgl6x3foqs6" path="res://GameplayObjects/fan.gd" id="1_gtfmf"]
+[ext_resource type="SpriteFrames" uid="uid://m503lrkm4ydi" path="res://textures/objects/fan.tres" id="2_yeafl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbbxg"]
+size = Vector2(59.75, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ng01d"]
+size = Vector2(36, 9)
+
+[node name="CharacterBody2D2" type="CharacterBody2D" unique_id=537691540 node_paths=PackedStringArray("drawer")]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_b4bmt")
+drawer = NodePath("Node/Node2D")
+
+[node name="item" type="Area2D" parent="." unique_id=1168310659 node_paths=PackedStringArray("root")]
+unique_name_in_owner = true
+scale = Vector2(4, 4)
+script = ExtResource("1_gtfmf")
+run_animation_on_ready = true
+animation = ExtResource("2_yeafl")
+root = NodePath("..")
+metadata/_custom_type_script = "uid://bscgl6x3foqs6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="item" unique_id=1853216582]
+position = Vector2(20, -2)
+shape = SubResource("RectangleShape2D_fbbxg")
+
+[node name="Node" type="Node" parent="." unique_id=1573179566]
+
+[node name="Node2D" type="Node2D" parent="Node" unique_id=1551827388]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=873463182]
+position = Vector2(-33, 56)
+shape = SubResource("RectangleShape2D_ng01d")

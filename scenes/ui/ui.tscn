@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bujb0f6ycl0uy" path="res://textures/controls/playfast.tres" id="3_4kltc"]
 [ext_resource type="PackedScene" uid="uid://qccl64dja27r" path="res://scenes/ui/uiselectionbutton.tscn" id="3_ibotj"]
 [ext_resource type="Texture2D" uid="uid://cesiyf28pc3dj" path="res://textures/controls/playslow.tres" id="4_hl07w"]
-[ext_resource type="Texture2D" uid="uid://bfhrx1fplkhdr" path="res://textures/sprites.png" id="5_n5ude"]
+[ext_resource type="Texture2D" uid="uid://bfhrx1fplkhdr" path="res://textures/objects/sprites.png" id="5_n5ude"]
+[ext_resource type="Texture2D" uid="uid://df2sxvruyoomy" path="res://textures/controls/exit.tres" id="5_svq4k"]
 [ext_resource type="Texture2D" uid="uid://h3kjuxujxe0i" path="res://textures/controls/pause.tres" id="5_swkix"]
 [ext_resource type="Texture2D" uid="uid://dwcmqkp8kaufo" path="res://textures/controls/erasing.tres" id="6_4kltc"]
 [ext_resource type="Texture2D" uid="uid://blf7dk2smvxxf" path="res://textures/controls/drawing.tres" id="6_hl07w"]
@@ -77,6 +78,10 @@ expand_margin_bottom = 1.0
 atlas = ExtResource("2_m6e0p")
 region = Rect2(48, 16, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_svq4k"]
+atlas = ExtResource("2_m6e0p")
+region = Rect2(48, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_n5ude"]
 atlas = ExtResource("5_n5ude")
 region = Rect2(0, 0, 16, 16)
@@ -84,6 +89,10 @@ region = Rect2(0, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4yjw"]
 atlas = ExtResource("5_n5ude")
 region = Rect2(0, 16, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygedu"]
+atlas = ExtResource("5_n5ude")
+region = Rect2(0, 48, 32, 32)
 
 [node name="ui" type="Control" unique_id=1610100339 node_paths=PackedStringArray("buttons")]
 texture_filter = 1
@@ -95,10 +104,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_27fn8")
-buttons = [NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer/tile"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer/platform"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/spring"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/bow")]
+buttons = [NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer/tile"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer/platform"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/spring"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/bow"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer/spike"), NodePath("VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer/saw")]
 playing = ExtResource("2_y220t")
 play_fast = ExtResource("3_4kltc")
 play_slow = ExtResource("4_hl07w")
+exit = ExtResource("5_svq4k")
 pause = ExtResource("5_swkix")
 drawing = ExtResource("6_hl07w")
 erasing = ExtResource("6_4kltc")
@@ -256,6 +266,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_n3vwu")
 
 [node name="TabContainer" type="TabContainer" parent="VBoxContainer/PanelContainer" unique_id=150491973]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("13_4w2x3")
 theme_override_styles/panel = SubResource("StyleBoxFlat_hc5d0")
 theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_hujxm")
 theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_y220t")
@@ -263,7 +274,9 @@ theme_override_styles/tab_selected = SubResource("StyleBoxFlat_4kltc")
 theme_override_styles/tab_disabled = SubResource("StyleBoxFlat_hl07w")
 theme_override_styles/tab_focus = SubResource("StyleBoxFlat_swkix")
 deselect_enabled = true
+tab_0/title = "Tiles"
 tab_0/icon = SubResource("AtlasTexture_rq5xq")
+tab_1/title = "Tools"
 tab_1/icon = SubResource("AtlasTexture_27fn8")
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer/TabContainer" unique_id=273766897]
@@ -274,7 +287,7 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 metadata/_tab_index = 0
-metadata/_tab_name = ""
+metadata/_tab_name = "Tiles"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer" unique_id=243959919]
 layout_mode = 2
@@ -301,6 +314,10 @@ layout_mode = 2
 layout_mode = 2
 icon = SubResource("AtlasTexture_ibotj")
 
+[node name="spike" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2043648843 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_svq4k")
+
 [node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/PanelContainer/TabContainer" unique_id=175035007]
 visible = false
 layout_mode = 2
@@ -309,7 +326,7 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 metadata/_tab_index = 1
-metadata/_tab_name = ""
+metadata/_tab_name = "Tools"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2" unique_id=196730010]
 layout_mode = 2
@@ -336,3 +353,20 @@ icon = SubResource("AtlasTexture_n5ude")
 [node name="bow" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=2133964609 instance=ExtResource("3_ibotj")]
 layout_mode = 2
 icon = SubResource("AtlasTexture_y4yjw")
+
+[node name="saw" parent="VBoxContainer/PanelContainer/TabContainer/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1929097601 instance=ExtResource("3_ibotj")]
+layout_mode = 2
+icon = SubResource("AtlasTexture_ygedu")
+
+[node name="flipped" type="CheckButton" parent="." unique_id=1092418576]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 516.0
+offset_top = 399.0
+offset_right = 632.0
+offset_bottom = 430.0
+theme_override_fonts/font = ExtResource("13_4w2x3")
+text = "Flipped"
+
+[connection signal="toggled" from="flipped" to="." method="_on_flipped_toggled"]

@@ -3,6 +3,7 @@ extends Control
 @export var playing:Texture
 @export var play_fast:Texture
 @export var play_slow:Texture
+@export var exit:Texture
 @export var pause:Texture
 @export var drawing:Texture
 @export var erasing:Texture
@@ -24,8 +25,8 @@ func _ready() -> void:
 	for button in buttons:
 		button.pressed.connect(switch_selection.bind(button.name))
 
-func update_costs(cost:float) -> void:
-	%cost.text = "%1.2f" %(cost)
+func update_costs() -> void:
+	%cost.text = Global.get_cost_string()
 
 func update_trackbox() -> void:
 	for child in %trackbox.get_children():
@@ -40,7 +41,7 @@ func update_trackbox() -> void:
 		%trackbox.add_child(track_input)
 
 func update_trackbox_index() -> void:
-	%time.text = "%1.2f" %(Global.current_track_index/60.)
+	%time.text = Global.get_time_string()
 	if Global.reading_from_track:
 		var cell:Control = %trackbox.get_child(Global.current_track_index) as Control
 		if cell:
@@ -57,6 +58,7 @@ func switch_selection(item:String) -> void:
 	switch(item)
 	Global.draw_state = Global.DRAWSTATES.DRAW
 	Global.selected_item = Global.item_info[item] 
+	%flipped.visible = Global.selected_item.directional
 
 func switch(type:String) -> void:
 	for button in buttons:
@@ -87,3 +89,11 @@ func change_draw_state() -> void:
 			%drawingstatus.texture = drawing
 		Global.DRAWSTATES.ERASE:
 			%drawingstatus.texture = erasing
+
+
+func _on_flipped_toggled(toggled_on: bool) -> void:
+	Global.selected_flipped = toggled_on
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("flip"):
+		%flipped.button_pressed = not %flipped.button_pressed 

@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://dl5drygfw0ygl" path="res://GameplayObjects/spring.gd" id="1_4e1lk"]
 [ext_resource type="Script" uid="uid://ldg7mwg68rlq" path="res://GameplayObjects/falling.gd" id="1_j3y2f"]
 [ext_resource type="SpriteFrames" uid="uid://c8kutxk0pf7l0" path="res://textures/objects/spring.tres" id="3_j3y2f"]
+[ext_resource type="AudioStream" uid="uid://bm7j8llhqbl5u" path="res://sounds/bounce.mp3" id="4_tirnf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ng01d"]
-size = Vector2(16, 8)
+size = Vector2(12, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbbxg"]
 size = Vector2(48, 5)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1219057830 node_paths=PackedStringArray("drawer")]
 collision_layer = 0
+collision_mask = 16
 script = ExtResource("1_j3y2f")
 drawer = NodePath("Node/drawer")
 
@@ -23,6 +25,11 @@ script = ExtResource("1_4e1lk")
 animation = ExtResource("3_j3y2f")
 root = NodePath("..")
 metadata/_custom_type_script = "uid://dl5drygfw0ygl"
+
+[node name="audio" type="AudioStreamPlayer2D" parent="item" unique_id=2142686052]
+unique_name_in_owner = true
+scale = Vector2(0.25, 0.25)
+stream = ExtResource("4_tirnf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="item" unique_id=1070970670]
 position = Vector2(0, 4)

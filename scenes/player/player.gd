@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+@export var just_tick:bool = false:
+	set(t):
+		just_tick = t
+		set_physics_process(t)
 @export_category("Recording")
 @export var track_string:String
 var track:Array[int]
@@ -27,18 +31,20 @@ const RIGHTKEY:int = 0b010
 const JUMPKEY:int = 0b001
 @onready var initial_position:Vector2 = global_position
 func restart() -> void:
-	jump_buffer = 99
-	cayote_time = 0
-	tick = 0
-	global_position = initial_position
-	velocity = Vector2.ZERO
-	pause_movement = false
-	show()
-	dead = false
-	if not Global.reading_from_track:
-		track.clear()
+	if not just_tick:
+		jump_buffer = 99
+		cayote_time = 0
+		tick = 0
+		global_position = initial_position
+		velocity = Vector2.ZERO
+		pause_movement = false
+		show()
+		dead = false
+		if not Global.reading_from_track:
+			track.clear()
 
 func _ready() -> void:
+	set_physics_process(false)
 	Global.restart.connect(restart)
 	%run_timer.wait_time = 1./Global.fps
 	Global.rob_player_control.connect(set.bind("pause_movement",true))
@@ -55,6 +61,9 @@ func get_track_from_string() -> Array[int]:
 	var new_track:Array[int] = []
 	for i in track_string:
 		new_track.append(int(i))
+	var buffer:Array[int]
+	buffer.resize(120)
+	new_track.append_array(buffer)
 	return new_track
 
 func get_string_from_track() -> String:
@@ -76,7 +85,7 @@ var dead:bool = false
 func _tick() -> void:
 	if not Global.reading_from_track and Input.is_action_just_pressed("end_track_recording"):
 		print(get_string_from_track())
-	if %death_check.has_overlapping_bodies():
+	if %death_check.has_overlapping_bodies() and not just_tick:
 		hide()
 		dead = true
 		Global.player_dead.emit()
@@ -102,9 +111,11 @@ func _tick() -> void:
 		if len(Global.velocity_values) > Global.values_averaged:
 			Global.velocity_values.pop_front()
 		run_tick(delta,left,right,jump)
-		Global.player_tick.emit(delta)
+		if not just_tick:
+			Global.player_tick.emit(delta)
 
 func run_tick(delta:float,left:bool,right:bool,jump:bool) -> void:
+	var external_acceleration:bool = false
 	if not pause_movement and not dead:
 		var overspeed:bool = abs(velocity.x) > max_speed
 		if not is_on_floor():
@@ -127,6 +138,7 @@ func run_tick(delta:float,left:bool,right:bool,jump:bool) -> void:
 		for check in %check.get_overlapping_areas():
 			if check is GameplayObject:
 				check.process_changes(self)
+				external_acceleration = true
 
 		var direction := int(right) - int(left)
 		if direction:
@@ -134,8 +146,11 @@ func run_tick(delta:float,left:bool,right:bool,jump:bool) -> void:
 				velocity.x += direction * acceleration * delta
 			elif not is_on_floor():
 				velocity.x += direction * air_overspeed_acceleration * delta
-		else:
+		elif not external_acceleration:
 			velocity.x = move_toward(velocity.x, 0, acceleration*delta)
 		if overspeed and is_on_floor():
 			velocity.x = move_toward(velocity.x, max_speed * sign(velocity.x), max_speed_decay*delta)
 		move_and_slide()
+
+func _physics_process(delta: float) -> void:
+	run_tick(delta,false,false,false)

@@ -1,0 +1,105 @@
+[gd_resource type="TileSet" format=3 uid="uid://con0yscmpde1m"]
+
+[ext_resource type="Texture2D" uid="uid://kk8bu5wqlq0r" path="res://textures/tiles.png" id="1_2urvg"]
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_bovvr"]
+tile_data = PackedInt32Array(0, 262146, 0, 65536, 262146, 1, 131072, 262146, 2, 196608, 262146, 3, 1, 327682, 0, 65537, 327682, 1, 131073, 327682, 2, 196609, 327682, 3)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_b2cq8"]
+tile_data = PackedInt32Array(0, 65538, 1, 1, 2, 0, 2, 65538, 0)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_xb4v1"]
+tile_data = PackedInt32Array(0, 65538, 2, 1, 131074, 2, 2, 131074, 1)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_2urvg"]
+tile_data = PackedInt32Array(0, 327682, 65536, 65536, 327682, 65537, 131072, 327682, 65538, 196608, 327682, 65539, 1, 262146, 65536, 65537, 262146, 65537, 131073, 262146, 65538, 196609, 262146, 65539)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_ej02t"]
+tile_data = PackedInt32Array(0, 2, 3, 65536, 2, 4, 1, 65538, 3, 65537, 65538, 4, 2, 131074, 3, 65538, 131074, 4, 3, 196610, 3, 65539, 196610, 4)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bovvr"]
+texture = ExtResource("1_2urvg")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/next_alternative_id = 2
+2:0/0 = 0
+2:0/1 = 1
+2:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:0/next_alternative_id = 4
+3:0/0 = 0
+3:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-5.333333, 5.333334, 5.333334, 5.333334, 5.333334, 8, -5.333333, 8)
+3:0/1 = 1
+3:0/1/flip_v = true
+3:0/1/physics_layer_1/polygon_0/points = PackedVector2Array(-5.333333, -5.333334, 5.333334, -5.333334, 5.333334, -8, -5.333333, -8)
+3:0/2 = 2
+3:0/2/transpose = true
+3:0/2/physics_layer_1/polygon_0/points = PackedVector2Array(5.333334, -5.333333, 5.333334, 5.333334, 8, 5.333334, 8, -5.333333)
+3:0/3 = 3
+3:0/3/flip_h = true
+3:0/3/transpose = true
+3:0/3/physics_layer_1/polygon_0/points = PackedVector2Array(-5.333334, -5.333333, -5.333334, 5.333334, -8, 5.333334, -8, -5.333333)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
+3:1/0/physics_layer_0/polygon_0/one_way = true
+3:1/0/physics_layer_0/polygon_0/one_way_margin = 2.0
+3:3/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:0/next_alternative_id = 2
+4:0/0 = 0
+4:0/1 = 1
+4:0/1/flip_h = true
+4:1/next_alternative_id = 2
+4:1/0 = 0
+4:1/1 = 1
+4:1/1/flip_h = true
+4:2/next_alternative_id = 2
+4:2/0 = 0
+4:2/1 = 1
+4:2/1/flip_h = true
+4:3/next_alternative_id = 2
+4:3/0 = 0
+4:3/1 = 1
+4:3/1/flip_h = true
+5:0/next_alternative_id = 2
+5:0/0 = 0
+5:0/1 = 1
+5:0/1/flip_h = true
+5:1/next_alternative_id = 2
+5:1/0 = 0
+5:1/1 = 1
+5:1/1/flip_h = true
+5:2/next_alternative_id = 2
+5:2/0 = 0
+5:2/1 = 1
+5:2/1/flip_h = true
+5:3/next_alternative_id = 2
+5:3/0 = 0
+5:3/1 = 1
+5:3/1/flip_h = true
+
+[resource]
+physics_layer_0/collision_layer = 17
+physics_layer_0/collision_mask = 17
+physics_layer_1/collision_layer = 2
+physics_layer_1/collision_mask = 2
+sources/2 = SubResource("TileSetAtlasSource_bovvr")
+pattern_0 = SubResource("TileMapPattern_bovvr")
+pattern_1 = SubResource("TileMapPattern_b2cq8")
+pattern_2 = SubResource("TileMapPattern_xb4v1")
+pattern_3 = SubResource("TileMapPattern_2urvg")
+pattern_4 = SubResource("TileMapPattern_ej02t")

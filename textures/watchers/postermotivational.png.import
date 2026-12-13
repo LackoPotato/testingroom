@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfhrx1fplkhdr"
-path="res://.godot/imported/sprites.png-b0aac558bb92df94ad7a7587a7dc33f6.ctex"
+uid="uid://ljpyje3eoss3"
+path="res://.godot/imported/postermotivational.png-94f98504677671c43e0349aeaaa9d1c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/sprites.png"
-dest_files=["res://.godot/imported/sprites.png-b0aac558bb92df94ad7a7587a7dc33f6.ctex"]
+source_file="res://textures/watchers/postermotivational.png"
+dest_files=["res://.godot/imported/postermotivational.png-94f98504677671c43e0349aeaaa9d1c2.ctex"]
 
 [params]
 

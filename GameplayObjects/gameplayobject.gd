@@ -3,6 +3,7 @@
 extends Area2D
 class_name GameplayObject
 var animated:AnimatedSprite2D 
+@export var run_animation_on_ready:bool = false
 @export var animation:SpriteFrames:
 	set(a):
 		animation = a
@@ -11,7 +12,7 @@ var animated:AnimatedSprite2D
 @export var flipped:bool = false:
 	set(f):
 		flipped = f
-		scale.x = -scale.x
+		root.scale.x = abs(root.scale.x) * (-1 if flipped else 1)
 @export var play_animation:bool:
 	set(_a):
 		if animated:
@@ -29,6 +30,8 @@ func _ready() -> void:
 		Global.speed_changed.connect(_update_speed)
 		Global.restart.connect(_restart)
 	add_child(animated)
+	if run_animation_on_ready:
+		animated.play()
 
 func _update_speed() -> void:
 	animated.speed_scale = Global.speed

@@ -16,7 +16,7 @@ func speed_changed() -> void:
 	follow_player = bool(Global.speed)
   
 func player_tick(delta:float) -> void:
-	if follow_player:
+	if follow_player and Global.current_level:
 		if Global.speed:
 			var tween:Tween = get_tree().create_tween()
 			tween.tween_property(self,"position",player.position+(Global.get_average_velocity())*delta,Global.get_delta())

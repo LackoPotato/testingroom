@@ -37,4 +37,5 @@ shape = SubResource("CapsuleShape2D_fbbxg")
 
 [node name="run_timer" type="Timer" parent="." unique_id=1545280263]
 unique_name_in_owner = true
+process_callback = 0
 autostart = true
