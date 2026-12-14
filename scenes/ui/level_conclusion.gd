@@ -77,7 +77,7 @@ func show_empty() -> void:
 	%cost.modulate = hit_before if Global.current_level.has_hit_budget_before() else empty
 
 func show_after() -> void:
-	if (Global.current_track_index/float(Global.fps)) <= Global.current_level.budget_time:
+	if floorf(100*(Global.current_track_index/float(Global.fps)))/100 <= Global.current_level.budget_time:
 		%time.modulate = hit
 	if (Global.cost) <= Global.current_level.budget_cost:
 		%cost.modulate = hit

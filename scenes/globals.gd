@@ -118,7 +118,9 @@ class Level:
 	var budget_time:float
 	var budget_cost:float
 	var best_cost:float = 99999
-	var best_time:float = 99999
+	var best_time:float = 99999:
+		set(t):
+			best_time = floorf(100*t)/100
 	var title:String
 	@warning_ignore("shadowed_variable")
 	func _init(title:String,scene:PackedScene,budget_time:float,budget_cost:float) -> void:
@@ -127,7 +129,7 @@ class Level:
 		self.budget_time = budget_time
 		self.budget_cost = budget_cost
 	func has_hit_budget_before() -> bool:
-		return best_cost<= budget_cost
+		return best_cost <= budget_cost
 	func has_hit_time_before() -> bool:
 		return best_time <= budget_time
 
